@@ -1,0 +1,328 @@
+.cartContainer {
+  direction: rtl;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 0 0 32px 0;
+}
+
+.emptyCart {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.emptyIcon {
+  font-size: 80px;
+  margin-bottom: 16px;
+}
+
+.emptyTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 0 0 12px 0;
+}
+
+.emptyMessage {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 32px 0;
+}
+
+.continueShopping {
+  display: inline-block;
+  padding: 12px 32px;
+  background-color: var(--accent);
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.continueShopping:hover {
+  background-color: var(--accent-dark);
+}
+
+.contentWrapper {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 24px;
+}
+
+.itemsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.warehouseGroup {
+  border: 1px solid var(--border-color);
+}
+
+.itemsTable {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cartItem {
+  display: grid;
+  grid-template-columns: 60px 1fr 120px 120px 40px;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  background-color: var(--surface-alt);
+  border-radius: 6px;
+  border: 1px solid var(--gray-100);
+}
+
+.itemImage {
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.itemDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.itemName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin: 0;
+}
+
+.itemPrice {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.quantityControl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+.quantityBtn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.quantityBtn:hover {
+  color: var(--accent);
+}
+
+.quantityValue {
+  font-weight: 600;
+  color: var(--text-strong);
+  font-size: 13px;
+  width: 24px;
+  text-align: center;
+}
+
+.itemSubtotal {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.subtotalLabel {
+  font-size: 11px;
+  color: var(--gray-400);
+}
+
+.subtotalValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.removeBtn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background-color: var(--danger-50);
+  color: var(--danger);
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.removeBtn:hover {
+  background-color: var(--danger-100);
+}
+
+.warehouseSubtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: var(--accent-50);
+  border-radius: 4px;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin-top: 8px;
+}
+
+.subtotalAmount {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.summarySection {
+  position: sticky;
+  top: 80px;
+  height: fit-content;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  padding: 20px;
+}
+
+.summaryContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.summaryRow .label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.summaryRow .value {
+  font-size: 13px;
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.totalAmount {
+  color: var(--accent);
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.continueLink {
+  display: block;
+  padding: 12px 16px;
+  text-align: center;
+  background-color: var(--gray-100);
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.continueLink:hover {
+  background-color: var(--gray-200);
+}
+
+.clearCartBtn {
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.clearCartBtn:hover {
+  background-color: var(--danger-50);
+}
+
+@media (max-width: 1024px) {
+  .contentWrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .summarySection {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .cartContainer {
+    padding: 16px;
+  }
+
+  .cartItem {
+    grid-template-columns: 50px 1fr 30px;
+    gap: 12px;
+  }
+
+  .quantityControl {
+    order: -1;
+  }
+
+  .itemSubtotal {
+    display: none;
+  }
+
+  .removeBtn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+}

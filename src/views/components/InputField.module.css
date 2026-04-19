@@ -1,0 +1,132 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.label {
+  font-size: var(--fs-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--dark);
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.required {
+  color: var(--danger);
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  padding: 12px var(--space-lg);
+  min-height: var(--tap-target);
+  font-family: var(--font-family);
+  font-size: var(--fs-base);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--white);
+  color: var(--dark);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+  outline: none;
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--gray-300);
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+
+.input:disabled {
+  background-color: var(--gray-100);
+  color: var(--gray-500);
+  cursor: not-allowed;
+}
+
+.withIcon {
+  padding-inline-start: var(--space-3xl);
+}
+
+.withSuffix {
+  padding-inline-end: var(--space-3xl);
+}
+
+.iconPrefix {
+  position: absolute;
+  inset-inline-start: var(--space-lg);
+  width: 20px;
+  height: 20px;
+  color: var(--gray-400);
+  pointer-events: none;
+}
+
+.passwordToggle {
+  position: absolute;
+  inset-inline-end: var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition-fast);
+}
+
+.passwordToggle:hover {
+  color: var(--primary);
+}
+
+.passwordToggle:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.passwordToggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.error {
+  font-size: var(--fs-sm);
+  color: var(--danger);
+  margin: 0;
+  padding-inline-start: var(--space-md);
+}
+
+.hasError .input {
+  border-color: var(--danger);
+  background-color: var(--danger-50);
+}
+
+.hasError .input:focus {
+  box-shadow: var(--focus-ring-danger);
+}
+
+/* RTL Support */
+[dir='rtl'] .input {
+  text-align: right;
+}
+
+[dir='rtl'] .label {
+  flex-direction: row-reverse;
+}
+
+/* Placeholder styling */
+.input::placeholder {
+  color: var(--gray-400);
+}

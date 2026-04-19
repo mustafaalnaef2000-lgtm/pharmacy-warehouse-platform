@@ -1,0 +1,131 @@
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-lg);
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.container:focus-within {
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  color: var(--gray-400);
+  pointer-events: none;
+  flex-shrink: 0;
+  margin-inline-end: var(--space-md);
+}
+
+.input {
+  flex: 1;
+  border: none;
+  background: none;
+  font-family: var(--font-family);
+  font-size: var(--fs-base);
+  color: var(--dark);
+  outline: none;
+  padding: var(--space-md) 0;
+  min-height: 44px;
+}
+
+.input::placeholder {
+  color: var(--gray-400);
+}
+
+.clearButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  cursor: pointer;
+  padding: 0;
+  transition: all var(--transition-fast);
+  margin-inline-start: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.clearButton:hover {
+  color: var(--dark);
+}
+
+.clearButton:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.clearButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-start: var(--space-md);
+  flex-shrink: 0;
+}
+
+.spinner svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--primary);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RTL Support */
+[dir='rtl'] .icon {
+  margin-inline-end: unset;
+  margin-inline-start: var(--space-md);
+  order: 3;
+}
+
+[dir='rtl'] .input {
+  text-align: right;
+}
+
+[dir='rtl'] .clearButton {
+  margin-inline-start: unset;
+  margin-inline-end: var(--space-sm);
+  order: 2;
+}
+
+[dir='rtl'] .spinner {
+  margin-inline-start: unset;
+  margin-inline-end: var(--space-md);
+  order: 1;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .container {
+    max-width: 100%;
+  }
+
+  .input {
+    font-size: var(--fs-sm);
+  }
+}

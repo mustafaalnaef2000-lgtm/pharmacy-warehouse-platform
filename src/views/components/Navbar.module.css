@@ -1,0 +1,323 @@
+/* ============================================================
+   NAVBAR — clean, compact, frosted-glass
+   ============================================================ */
+.navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  box-shadow: var(--shadow-xs);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 10px var(--space-2xl);
+  min-height: var(--navbar-height);
+  max-width: 100%;
+}
+
+.logoSection {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.brand {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--font-weight-extra-bold);
+  color: var(--primary);
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.searchSection {
+  flex: 1;
+  max-width: 520px;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+/* Icon Button with badge */
+.iconButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  padding: 0;
+  text-decoration: none;
+}
+
+.iconButton:hover {
+  background-color: var(--primary-50);
+  color: var(--primary);
+}
+
+.iconButton:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+}
+
+.iconBadge {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--danger);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--white);
+  line-height: 1;
+}
+
+.iconBadgeAccent {
+  background: var(--accent);
+}
+
+/* User menu */
+.userMenu {
+  position: relative;
+}
+
+.userButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 4px var(--space-sm) 4px 4px;
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  min-height: var(--tap-target);
+  font-family: inherit;
+}
+
+.userButton:hover {
+  background-color: var(--primary-50);
+  border-color: var(--primary-100);
+}
+
+.userButton:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--fs-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  max-width: 150px;
+  min-width: 0;
+}
+
+.userName {
+  font-size: var(--fs-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userRole {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Dropdown menu */
+.dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-sm));
+  inset-inline-end: 0;
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  min-width: 240px;
+  padding: var(--space-sm);
+  z-index: var(--z-dropdown);
+  animation: fadeSlide var(--transition-fast);
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  color: var(--text);
+  text-decoration: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  font-family: inherit;
+  width: 100%;
+  text-align: start;
+  font-size: var(--fs-sm);
+  border-radius: var(--radius-md);
+  min-height: var(--tap-target);
+}
+
+.dropdownItem:hover,
+.dropdownItem:focus-visible {
+  background-color: var(--primary-50);
+  color: var(--primary-dark);
+  outline: none;
+}
+
+.dropdownItem svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.logout {
+  color: var(--danger);
+}
+
+.logout:hover,
+.logout:focus-visible {
+  background-color: var(--danger-50);
+  color: var(--danger-dark);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: var(--space-xs) 0;
+}
+
+/* Mobile menu button — always visible on tablet/mobile */
+.mobileMenuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text);
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.mobileMenuButton:hover {
+  background-color: var(--primary-50);
+  color: var(--primary);
+  border-color: var(--primary-100);
+}
+
+.mobileMenuButton svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .mobileMenuButton {
+    display: inline-flex;
+  }
+
+  .searchSection {
+    display: none;
+  }
+
+  .userInfo {
+    display: none;
+  }
+
+  .container {
+    padding: 10px var(--space-lg);
+    gap: var(--space-sm);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: var(--space-sm) var(--space-md);
+    min-height: var(--navbar-height-mobile);
+  }
+
+  .brand {
+    font-size: var(--fs-base);
+  }
+
+  .rightSection {
+    gap: 2px;
+  }
+
+  .dropdown {
+    min-width: min(280px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (max-width: 380px) {
+  .brand {
+    display: none;
+  }
+}

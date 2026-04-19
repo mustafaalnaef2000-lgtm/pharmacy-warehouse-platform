@@ -1,0 +1,137 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--primary);
+  font-family: var(--font-family);
+  font-size: var(--fs-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--space-sm);
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--dark);
+  font-family: var(--font-family);
+  font-size: var(--fs-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.page:hover {
+  background-color: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+.page:active {
+  transform: scale(0.95);
+}
+
+.page:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.page.active {
+  background-color: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.dots {
+  color: var(--gray-500);
+  padding: 0 var(--space-sm);
+}
+
+/* RTL Support */
+[dir='rtl'] .button {
+  flex-direction: row-reverse;
+}
+
+[dir='rtl'] .pages {
+  flex-direction: row-reverse;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .pagination {
+    padding: var(--space-lg);
+    gap: var(--space-sm);
+  }
+
+  .button {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--fs-xs);
+  }
+
+  .button span {
+    display: none;
+  }
+
+  .page {
+    min-width: 32px;
+    height: 32px;
+    font-size: var(--fs-xs);
+  }
+
+  .dots {
+    padding: 0 var(--space-xs);
+  }
+}

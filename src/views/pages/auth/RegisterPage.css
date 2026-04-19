@@ -1,0 +1,318 @@
+.registerContainer {
+  direction: rtl;
+  text-align: right;
+  width: 100%;
+}
+
+.title {
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  color: var(--text-strong);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.3px;
+}
+
+.subtitle {
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+  margin: 0 0 var(--space-2xl) 0;
+}
+
+.progressContainer {
+  margin-bottom: var(--space-2xl);
+}
+
+.progressBar {
+  width: 100%;
+  height: 6px;
+  background-color: var(--gray-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-md);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--gradient-hero);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+.progressSteps {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.progressStep {
+  flex: 1;
+  padding: 10px 4px;
+  text-align: center;
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  background-color: var(--surface-alt);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  color: var(--gray-400);
+  transition: all var(--transition-normal);
+}
+
+.progressStep.active {
+  background: var(--gradient-brand);
+  color: var(--white);
+  border-color: transparent;
+  box-shadow: var(--shadow-primary);
+  transform: translateY(-1px);
+}
+
+.progressStep.completed {
+  background-color: var(--accent-50);
+  color: var(--accent-dark);
+  border-color: var(--accent-100);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  margin: var(--space-2xl) 0;
+}
+
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.stepTitle {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 0;
+}
+
+.accountTypeContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.accountCard {
+  padding: var(--space-2xl) var(--space-lg);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  background-color: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.accountCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-soft);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  pointer-events: none;
+}
+
+.accountCard:hover {
+  border-color: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.accountCard:hover::before {
+  opacity: 0.5;
+}
+
+.accountCard.selected {
+  border-color: var(--accent);
+  background-color: var(--accent-50);
+  box-shadow: var(--shadow-accent);
+}
+
+.accountCard.selected::before {
+  opacity: 0;
+}
+
+.accountIcon {
+  font-size: 44px;
+  margin-bottom: var(--space-md);
+  line-height: 1;
+  position: relative;
+}
+
+.accountCard h4 {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 0 0 6px 0;
+  position: relative;
+}
+
+.accountCard p {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin: 0;
+  position: relative;
+}
+
+.reviewSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  background: var(--gradient-soft);
+  border: 1px solid var(--primary-100);
+  border-radius: var(--radius-lg);
+}
+
+.reviewGroup {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.reviewGroup:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.reviewGroup .label {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  flex-shrink: 0;
+}
+
+.reviewGroup .value {
+  color: var(--text-strong);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  text-align: left;
+  word-break: break-word;
+}
+
+.termsLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  margin-top: var(--space-md);
+  font-size: var(--fs-sm);
+  color: var(--gray-600);
+  line-height: var(--lh-normal);
+  padding: var(--space-md);
+  background: var(--surface-alt);
+  border-radius: var(--radius-md);
+}
+
+.termsLabel input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.buttonContainer {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: flex-end;
+  margin-top: var(--space-2xl);
+}
+
+.buttonContainer button {
+  flex: 1;
+  max-width: 220px;
+  min-height: var(--tap-target);
+}
+
+.loginLink {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin-top: var(--space-xl);
+  padding: var(--space-md);
+  background: var(--surface-alt);
+  border-radius: var(--radius-md);
+}
+
+.loginLink span {
+  margin-left: 6px;
+}
+
+.link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color var(--transition-fast);
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* ===== Mobile refinements ===== */
+@media (max-width: 640px) {
+  .title {
+    font-size: var(--fs-2xl);
+  }
+
+  .subtitle {
+    font-size: var(--fs-sm);
+    margin-bottom: var(--space-xl);
+  }
+
+  .accountTypeContainer {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .accountCard {
+    padding: var(--space-xl) var(--space-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    text-align: right;
+  }
+
+  .accountIcon {
+    margin-bottom: 0;
+    font-size: 36px;
+  }
+
+  .reviewGroup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .reviewGroup .value {
+    text-align: right;
+  }
+
+  .buttonContainer {
+    flex-direction: column-reverse;
+  }
+
+  .buttonContainer button {
+    max-width: 100%;
+  }
+
+  .progressStep {
+    font-size: 11px;
+    padding: 8px 2px;
+  }
+}

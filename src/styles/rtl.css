@@ -1,0 +1,266 @@
+/* RTL Overrides using CSS Logical Properties */
+
+/* Direction */
+html,
+body {
+  direction: rtl;
+}
+
+/* Text Direction */
+body {
+  text-align: right;
+}
+
+/* Horizontal Padding/Margin Logical Properties */
+.pl-xs {
+  padding-inline-start: var(--space-xs);
+}
+
+.pl-sm {
+  padding-inline-start: var(--space-sm);
+}
+
+.pl-md {
+  padding-inline-start: var(--space-md);
+}
+
+.pl-lg {
+  padding-inline-start: var(--space-lg);
+}
+
+.pl-xl {
+  padding-inline-start: var(--space-xl);
+}
+
+.pr-xs {
+  padding-inline-end: var(--space-xs);
+}
+
+.pr-sm {
+  padding-inline-end: var(--space-sm);
+}
+
+.pr-md {
+  padding-inline-end: var(--space-md);
+}
+
+.pr-lg {
+  padding-inline-end: var(--space-lg);
+}
+
+.pr-xl {
+  padding-inline-end: var(--space-xl);
+}
+
+.ml-xs {
+  margin-inline-start: var(--space-xs);
+}
+
+.ml-sm {
+  margin-inline-start: var(--space-sm);
+}
+
+.ml-md {
+  margin-inline-start: var(--space-md);
+}
+
+.ml-lg {
+  margin-inline-start: var(--space-lg);
+}
+
+.ml-xl {
+  margin-inline-start: var(--space-xl);
+}
+
+.mr-xs {
+  margin-inline-end: var(--space-xs);
+}
+
+.mr-sm {
+  margin-inline-end: var(--space-sm);
+}
+
+.mr-md {
+  margin-inline-end: var(--space-md);
+}
+
+.mr-lg {
+  margin-inline-end: var(--space-lg);
+}
+
+.mr-xl {
+  margin-inline-end: var(--space-xl);
+}
+
+/* Float Direction */
+.float-end {
+  float: inline-end;
+}
+
+.float-start {
+  float: inline-start;
+}
+
+/* Flex Row Direction */
+.flex-row {
+  flex-direction: row-reverse;
+}
+
+.flex-row-reverse {
+  flex-direction: row;
+}
+
+/* List Padding Override */
+ul,
+ol {
+  padding-inline-start: var(--space-2xl);
+}
+
+/* Border Logical Properties */
+.border-start {
+  border-inline-start: 1px solid var(--border-color);
+}
+
+.border-end {
+  border-inline-end: 1px solid var(--border-color);
+}
+
+/* Inset Direction */
+.inset-start-0 {
+  inset-inline-start: 0;
+}
+
+.inset-end-0 {
+  inset-inline-end: 0;
+}
+
+/* Transform Origin for RTL */
+.origin-start {
+  transform-origin: inline-start;
+}
+
+.origin-end {
+  transform-origin: inline-end;
+}
+
+/* Form Input RTL Adjustments */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+input[type='tel'],
+input[type='date'],
+input[type='time'],
+textarea,
+select {
+  text-align: right;
+  direction: rtl;
+}
+
+/* Focus Indicator RTL */
+:focus-visible {
+  outline-offset: 2px;
+}
+
+/* Modal/Dialog RTL */
+dialog {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Table RTL */
+table {
+  direction: rtl;
+  text-align: right;
+}
+
+th,
+td {
+  text-align: right;
+}
+
+/* Button Icon Spacing RTL */
+button .icon {
+  margin-inline-end: var(--space-sm);
+}
+
+button .icon:last-child {
+  margin-inline-start: var(--space-sm);
+  margin-inline-end: 0;
+}
+
+/* Spinner/Loader Rotation for RTL */
+@keyframes spin-rtl {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin-rtl 1s linear infinite;
+}
+
+/* Breadcrumb RTL */
+.breadcrumb-separator::before {
+  content: '/';
+  margin: 0 var(--space-sm);
+}
+
+/* Checkbox/Radio RTL Alignment */
+input[type='checkbox'],
+input[type='radio'] {
+  margin-inline-start: var(--space-sm);
+  margin-inline-end: 0;
+}
+
+/* Dropdown RTL */
+.dropdown-menu {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+/* Tooltip RTL */
+.tooltip {
+  direction: rtl;
+}
+
+/* Slide In Animation RTL */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight var(--transition-normal);
+}
+
+.slide-out-right {
+  animation: slideOutRight var(--transition-normal);
+}
+
+/* Chevron Direction */
+.chevron-down {
+  display: inline-block;
+}
+
+.chevron-next {
+  transform: rotate(180deg);
+}
+
+.chevron-prev {
+  transform: rotate(180deg);
+}

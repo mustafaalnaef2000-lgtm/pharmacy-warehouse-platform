@@ -1,0 +1,126 @@
+.container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  font-size: var(--fs-sm);
+}
+
+.table thead {
+  background-color: var(--gray-100);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.table th {
+  padding: var(--space-lg) var(--space-md);
+  text-align: start;
+  font-weight: var(--font-weight-bold);
+  color: var(--dark);
+  white-space: nowrap;
+}
+
+.table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition-fast);
+}
+
+.table th.sortable:hover {
+  background-color: var(--gray-200);
+}
+
+.headerContent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.sortIcon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.table td {
+  padding: var(--space-lg) var(--space-md);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--dark);
+}
+
+.table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.table tbody tr:hover {
+  background-color: var(--gray-100);
+}
+
+.table tbody tr.clickable {
+  cursor: pointer;
+}
+
+.empty {
+  text-align: center;
+  padding: var(--space-3xl);
+  color: var(--gray-500);
+}
+
+/* Skeleton Loading */
+.skeletonRow td {
+  padding: var(--space-lg) var(--space-md);
+}
+
+.skeletonCell {
+  height: 20px;
+  background: linear-gradient(
+    90deg,
+    var(--gray-200) 25%,
+    var(--gray-100) 50%,
+    var(--gray-200) 75%
+  );
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* RTL Support */
+[dir='rtl'] .table th {
+  text-align: end;
+}
+
+[dir='rtl'] .table td {
+  text-align: end;
+}
+
+[dir='rtl'] .headerContent {
+  flex-direction: row-reverse;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .table th,
+  .table td {
+    padding: var(--space-md);
+    font-size: var(--fs-xs);
+  }
+
+  .sortIcon {
+    width: 12px;
+    height: 12px;
+  }
+}

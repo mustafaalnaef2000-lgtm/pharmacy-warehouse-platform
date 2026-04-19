@@ -1,0 +1,73 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  line-height: 1;
+  letter-spacing: 0.1px;
+}
+
+/* Size Variants */
+.sm {
+  padding: 4px var(--space-md);
+  font-size: 11px;
+  min-height: 22px;
+}
+
+.md {
+  padding: var(--space-xs) var(--space-lg);
+  font-size: var(--fs-xs);
+  min-height: 26px;
+}
+
+/* Color Variants — subtle tinted background, strong foreground */
+.success {
+  background-color: var(--success-tint);
+  color: var(--success-dark);
+}
+
+.warning {
+  background-color: var(--warning-tint);
+  color: var(--warning-dark);
+}
+
+.danger {
+  background-color: var(--danger-tint);
+  color: var(--danger-dark);
+}
+
+.info {
+  background-color: var(--info-tint);
+  color: var(--info-dark);
+}
+
+.primary {
+  background-color: var(--primary-tint);
+  color: var(--primary-dark);
+}
+
+.gray {
+  background-color: var(--gray-100);
+  color: var(--gray-700);
+}
+
+/* Dot Indicator */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.sm .dot {
+  width: 6px;
+  height: 6px;
+}
+
+/* RTL Support */
+[dir='rtl'] .badge {
+  flex-direction: row-reverse;
+}

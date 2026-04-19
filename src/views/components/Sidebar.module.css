@@ -1,0 +1,309 @@
+/* ============================================================
+   SIDEBAR — drawer pattern (off-canvas on mobile, static on desktop)
+   ============================================================ */
+.sidebar {
+  position: fixed;
+  top: 0;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  z-index: var(--z-fixed);
+  transition: width var(--transition-normal), transform var(--transition-normal);
+  box-shadow: -8px 0 24px rgba(7, 68, 95, 0.10);
+  overflow: hidden;
+  padding-top: var(--safe-inset-top);
+  padding-bottom: var(--safe-inset-bottom);
+}
+
+.sidebar.collapsed {
+  width: var(--sidebar-width-collapsed);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-lg);
+  border-bottom: 1px solid var(--sidebar-divider);
+  flex-shrink: 0;
+  min-height: var(--navbar-height);
+  position: relative;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--fs-base);
+  font-weight: var(--font-weight-extra-bold);
+  color: var(--sidebar-text-strong);
+  flex: 1;
+  min-width: 0;
+}
+
+.logoMark,
+.logoMarkCollapsed {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(16, 185, 129, 0.35) 100%);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: var(--font-weight-extra-bold);
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.logoMarkCollapsed {
+  margin: 0 auto;
+}
+
+.logoText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collapseButton,
+.mobileCloseButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  padding: 0;
+}
+
+.collapseButton:hover,
+.mobileCloseButton:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.collapseButton svg,
+.mobileCloseButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar.collapsed .collapseButton svg {
+  transform: rotate(180deg);
+}
+
+/* Mobile close only visible when drawer is open on mobile */
+.mobileCloseButton {
+  display: none;
+}
+
+/* ============================================================
+   NAV ITEMS
+   ============================================================ */
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-lg) 0;
+}
+
+.itemWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  color: var(--sidebar-text);
+  text-decoration: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  font-size: var(--fs-sm);
+  font-weight: var(--font-weight-medium);
+  position: relative;
+  border-inline-end: 3px solid transparent;
+  margin: 2px var(--space-sm);
+  border-radius: var(--radius-md);
+  min-height: var(--tap-target);
+}
+
+.item:hover {
+  background: var(--sidebar-item-hover);
+  color: var(--sidebar-text-strong);
+}
+
+.item.active {
+  background: var(--sidebar-item-active);
+  color: var(--sidebar-text-strong);
+  font-weight: var(--font-weight-bold);
+  border-inline-end-color: var(--accent-light);
+  box-shadow: inset 2px 0 0 0 var(--accent-light);
+}
+
+.sidebar.collapsed .item {
+  justify-content: center;
+  margin: 2px 10px;
+  padding: var(--space-md) 0;
+}
+
+.sidebar.collapsed .itemLabel,
+.sidebar.collapsed .expandButton {
+  display: none;
+}
+
+.itemIcon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.itemLabel {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.expandButton {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  transition: transform var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.expandButton.expanded {
+  transform: rotate(90deg);
+}
+
+[dir='rtl'] .expandButton {
+  transform: rotate(180deg);
+}
+
+[dir='rtl'] .expandButton.expanded {
+  transform: rotate(90deg);
+}
+
+.subItems {
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-md);
+  margin: 0 var(--space-sm);
+}
+
+/* ============================================================
+   OVERLAY (mobile)
+   ============================================================ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: calc(var(--z-fixed) - 1);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+}
+
+.overlay.overlayVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+.nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-full);
+}
+
+.nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ============================================================
+   RESPONSIVE — mobile off-canvas behavior
+   ============================================================ */
+@media (max-width: 1024px) {
+  /* On tablet/mobile, sidebar becomes an off-canvas drawer */
+  .sidebar {
+    transform: translateX(100%);
+    width: min(var(--sidebar-width), 85vw);
+    box-shadow: -12px 0 28px rgba(7, 68, 95, 0.25);
+  }
+
+  [dir='rtl'] .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.mobileOpen {
+    transform: translateX(0);
+  }
+
+  [dir='rtl'] .sidebar.mobileOpen {
+    transform: translateX(0);
+  }
+
+  /* On mobile the desktop collapse button is hidden */
+  .collapseButton {
+    display: none;
+  }
+
+  .mobileCloseButton {
+    display: inline-flex;
+  }
+
+  /* Mobile drawer always shows labels — never collapsed state */
+  .sidebar.collapsed {
+    width: min(var(--sidebar-width), 85vw);
+  }
+
+  .sidebar.collapsed .itemLabel,
+  .sidebar.collapsed .expandButton {
+    display: initial;
+  }
+
+  .sidebar.collapsed .item {
+    justify-content: flex-start;
+    margin: 2px var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+  }
+}
+
+@media (min-width: 1025px) {
+  /* On desktop the overlay is never shown */
+  .overlay {
+    display: none;
+  }
+}

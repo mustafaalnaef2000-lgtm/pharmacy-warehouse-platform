@@ -1,0 +1,264 @@
+:root {
+  /* ============================================================
+     BRAND PALETTE — Teal-Indigo Pharmacy Identity
+     A cohesive, modern palette tuned for Arabic RTL UI.
+     Primary: deep teal-blue (trust / clinical)
+     Accent : warm emerald (health / call-to-action)
+     The two hues share ~200-170 H range so gradients blend naturally.
+     ============================================================ */
+  --primary: #0B5F82;
+  --primary-light: #1E88B0;
+  --primary-lighter: #5DB0CE;
+  --primary-dark: #07445F;
+  --primary-darker: #043147;
+  --primary-50: #E6F3F8;
+  --primary-100: #CCE6F0;
+  --primary-200: #99CCE1;
+  --primary-300: #66B3D2;
+  --primary-400: #3399C3;
+  --primary-500: #0B5F82;
+  --primary-600: #094E6A;
+  --primary-700: #073D53;
+  --primary-tint: rgba(11, 95, 130, 0.08);
+  --primary-tint-strong: rgba(11, 95, 130, 0.16);
+
+  --accent: #10B981;
+  --accent-light: #34D399;
+  --accent-lighter: #6EE7B7;
+  --accent-dark: #059669;
+  --accent-darker: #047857;
+  --accent-50: #ECFDF5;
+  --accent-100: #D1FAE5;
+  --accent-200: #A7F3D0;
+  --accent-tint: rgba(16, 185, 129, 0.10);
+  --accent-tint-strong: rgba(16, 185, 129, 0.18);
+
+  /* Legacy aliases kept for compatibility */
+  --secondary: var(--accent);
+  --secondary-dark: var(--accent-dark);
+
+  /* ============================================================
+     STATUS COLORS (WCAG AA on white, tinted backgrounds for chips)
+     ============================================================ */
+  --success: #10B981;
+  --success-dark: #059669;
+  --success-50: #ECFDF5;
+  --success-100: #D1FAE5;
+  --success-tint: rgba(16, 185, 129, 0.12);
+
+  --danger: #E11D48;
+  --danger-dark: #BE123C;
+  --danger-50: #FFF1F3;
+  --danger-100: #FFE4E8;
+  --danger-tint: rgba(225, 29, 72, 0.10);
+
+  --warning: #F59E0B;
+  --warning-dark: #D97706;
+  --warning-50: #FFFBEB;
+  --warning-100: #FEF3C7;
+  --warning-tint: rgba(245, 158, 11, 0.12);
+
+  --info: #0EA5E9;
+  --info-dark: #0284C7;
+  --info-50: #F0F9FF;
+  --info-100: #E0F2FE;
+  --info-tint: rgba(14, 165, 233, 0.10);
+
+  /* ============================================================
+     NEUTRAL SCALE — warm-cool balanced gray
+     ============================================================ */
+  --text-strong: #0F172A;
+  --dark: #1E293B;
+  --text: #334155;
+  --text-muted: #64748B;
+  --text-subtle: #94A3B8;
+
+  --white: #FFFFFF;
+  --bg: #F6F8FB;
+  --bg-alt: #EDF2F7;
+  --surface: #FFFFFF;
+  --surface-alt: #F9FAFB;
+  --surface-raised: #FFFFFF;
+  --border-color: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --gray-50: #F8FAFC;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-300: #CBD5E1;
+  --gray-400: #94A3B8;
+  --gray-500: #64748B;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1E293B;
+  --gray-900: #0F172A;
+
+  /* ============================================================
+     GRADIENTS — designed so any two brand colors feel related
+     ============================================================ */
+  --gradient-brand: linear-gradient(135deg, #0B5F82 0%, #1E88B0 100%);
+  --gradient-brand-vivid: linear-gradient(135deg, #07445F 0%, #1E88B0 55%, #10B981 100%);
+  --gradient-accent: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --gradient-hero: linear-gradient(135deg, #07445F 0%, #0B5F82 45%, #10B981 100%);
+  --gradient-soft: linear-gradient(135deg, #E6F3F8 0%, #ECFDF5 100%);
+  --gradient-surface: linear-gradient(180deg, #FFFFFF 0%, #F9FAFB 100%);
+  --gradient-dark: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+  --gradient-sidebar: linear-gradient(180deg, #07445F 0%, #0B5F82 60%, #094E6A 100%);
+
+  /* Glass / tint overlays for layering on hero sections */
+  --overlay-light: rgba(255, 255, 255, 0.12);
+  --overlay-dark: rgba(15, 23, 42, 0.55);
+
+  /* ============================================================
+     TYPOGRAPHY
+     ============================================================ */
+  --font-family: 'Tajawal', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 800;
+
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 28px;
+  --fs-4xl: 32px;
+  --fs-5xl: 40px;
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.75;
+  --lh-loose: 2;
+
+  /* ============================================================
+     SPACING
+     ============================================================ */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 40px;
+  --space-5xl: 48px;
+  --space-6xl: 64px;
+
+  /* ============================================================
+     RADIUS
+     ============================================================ */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
+
+  /* ============================================================
+     SHADOWS — soft, layered
+     ============================================================ */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 14px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 14px 28px -6px rgba(15, 23, 42, 0.10), 0 6px 12px -4px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0 24px 48px -8px rgba(15, 23, 42, 0.14), 0 10px 18px -6px rgba(15, 23, 42, 0.08);
+  --shadow-2xl: 0 36px 64px -12px rgba(15, 23, 42, 0.20);
+
+  --shadow-primary: 0 12px 28px -8px rgba(11, 95, 130, 0.38);
+  --shadow-primary-lg: 0 24px 48px -12px rgba(11, 95, 130, 0.48);
+  --shadow-accent: 0 12px 28px -8px rgba(16, 185, 129, 0.38);
+  --shadow-danger: 0 12px 28px -8px rgba(225, 29, 72, 0.34);
+
+  --shadow-inner: inset 0 2px 4px rgba(15, 23, 42, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(11, 95, 130, 0.18);
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 3px rgba(11, 95, 130, 0.22);
+  --focus-ring-accent: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  --focus-ring-danger: 0 0 0 3px rgba(225, 29, 72, 0.22);
+
+  /* ============================================================
+     MOTION
+     ============================================================ */
+  --transition-fast: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 420ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+  /* ============================================================
+     Z-INDEX
+     ============================================================ */
+  --z-hide: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 350;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+
+  /* ============================================================
+     CONTAINERS
+     ============================================================ */
+  --container-xs: 320px;
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1536px;
+
+  /* ============================================================
+     MOBILE ERGONOMICS
+     ============================================================ */
+  --tap-target: 44px;
+  --tap-target-lg: 48px;
+  --safe-inset-top: env(safe-area-inset-top, 0px);
+  --safe-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-inset-left: env(safe-area-inset-left, 0px);
+  --safe-inset-right: env(safe-area-inset-right, 0px);
+
+  /* ============================================================
+     CHART / DATA VIZ PALETTE — harmonious with brand
+     ============================================================ */
+  --chart-1: #0B5F82;
+  --chart-2: #10B981;
+  --chart-3: #0EA5E9;
+  --chart-4: #F59E0B;
+  --chart-5: #8B5CF6;
+  --chart-6: #E11D48;
+
+  /* Sidebar/navbar specific tokens */
+  --sidebar-bg: var(--gradient-sidebar);
+  --sidebar-text: rgba(255, 255, 255, 0.78);
+  --sidebar-text-strong: #FFFFFF;
+  --sidebar-item-hover: rgba(255, 255, 255, 0.08);
+  --sidebar-item-active: rgba(16, 185, 129, 0.20);
+  --sidebar-divider: rgba(255, 255, 255, 0.10);
+  --sidebar-width: 272px;
+  --sidebar-width-collapsed: 80px;
+
+  --navbar-height: 68px;
+  --navbar-height-mobile: 60px;
+}
+
+/* Breakpoint reference:
+   xs: 320px   sm: 640px   md: 768px   lg: 1024px   xl: 1280px   2xl: 1536px */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-normal: 0ms;
+    --transition-slow: 0ms;
+  }
+}

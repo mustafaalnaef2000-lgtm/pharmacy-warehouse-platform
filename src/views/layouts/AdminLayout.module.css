@@ -1,0 +1,87 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+}
+
+/* Admin scope uses a slightly deeper primary hue for hierarchy.
+   Still cohesive with the brand palette. */
+.layout.admin {
+  --primary: #073D53;
+  --primary-light: #0B5F82;
+  --primary-dark: #043147;
+  --sidebar-bg: linear-gradient(180deg, #043147 0%, #073D53 55%, #094E6A 100%);
+}
+
+.mainContent {
+  flex: 1;
+  margin-inline-end: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-width: 0;
+  transition: margin-inline-end var(--transition-normal);
+}
+
+.layout.collapsed .mainContent {
+  margin-inline-end: var(--sidebar-width-collapsed);
+}
+
+.content {
+  flex: 1;
+  padding: var(--space-2xl);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.footer {
+  background-color: var(--white);
+  border-top: 1px solid var(--border-color);
+  padding: var(--space-lg) var(--space-2xl);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.credit {
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.credit strong {
+  color: var(--primary);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (max-width: 1024px) {
+  .mainContent,
+  .layout.collapsed .mainContent {
+    margin-inline-end: 0;
+  }
+
+  .content {
+    padding: var(--space-xl) var(--space-lg);
+  }
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .footer {
+    padding: var(--space-lg);
+    font-size: var(--fs-xs);
+  }
+}

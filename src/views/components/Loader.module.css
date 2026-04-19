@@ -1,0 +1,74 @@
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner svg {
+  stroke: var(--primary);
+  animation: spin 1s linear infinite;
+}
+
+/* Size Variants */
+.sm .spinner {
+  width: 32px;
+  height: 32px;
+}
+
+.md .spinner {
+  width: 48px;
+  height: 48px;
+}
+
+.lg .spinner {
+  width: 64px;
+  height: 64px;
+}
+
+.text {
+  margin: 0;
+  color: var(--gray-500);
+  font-size: var(--fs-base);
+  font-weight: var(--font-weight-medium);
+}
+
+.fullPage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.95);
+  z-index: var(--z-modal);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .sm .spinner {
+    width: 24px;
+    height: 24px;
+  }
+
+  .md .spinner {
+    width: 36px;
+    height: 36px;
+  }
+
+  .text {
+    font-size: var(--fs-sm);
+  }
+}
